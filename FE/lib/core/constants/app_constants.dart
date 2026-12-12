@@ -1,6 +1,6 @@
 class AppConstants {
-  // Public HTTPS URL Server Kampus (Cloudflare Tunnel - 100% Publik Tanpa Izin Browser):
-  static const String baseUrl = 'https://raise-glucose-quarter-enzyme.trycloudflare.com';
+  // Public HTTPS URL Server Kampus (Cloudflare Tunnel - 100% Publik Tanpa Tailscale/Jaringan Kampus):
+  static const String baseUrl = 'https://calgary-smooth-boston-politics.trycloudflare.com';
 
   // Tailscale Funnel:
   // static const String baseUrl = 'https://tati-glory.tail10defd.ts.net';

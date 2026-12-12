@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>VIDENTI Promo</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#020617;font-family:'Outfit',sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#020617}
+.abs{position:absolute}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+#floor{position:absolute;left:-1040px;width:4000px;height:1000px;top:640px;transform-origin:50% 0;
+  transform:perspective(700px) rotateX(72deg);
+  background-image:linear-gradient(rgba(0,209,255,.22) 2px,transparent 2px),linear-gradient(90deg,rgba(0,209,255,.22) 2px,transparent 2px);
+  background-size:110px 110px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent)}
+.pt{position:absolute;width:4px;height:4px;border-radius:50%;background:#7dd3fc}
+.scene{position:absolute;inset:0;opacity:0}
+#three{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:5;pointer-events:none}
+#over{position:absolute;inset:0;z-index:8;pointer-events:none}
+#wipe{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.bar{position:absolute;top:-200px;height:1480px;width:2800px;transform-origin:0 0}
+
+/* type */
+.kicker{font-size:26px;font-weight:600;letter-spacing:8px;color:#00D1FF;text-transform:uppercase}
+.h1{font-size:96px;font-weight:800;line-height:1.02;letter-spacing:-1px}
+.h2{font-size:78px;font-weight:800;line-height:1.05;letter-spacing:-1px}
+.orange{color:#f97316}.cyan{color:#00D1FF}.red{color:#ef4444}.green{color:#22c55e}
+.body{font-size:30px;font-weight:400;color:#cbd5e1;line-height:1.4}
+
+/* S1 */
+.s1line{position:absolute;left:150px;font-size:104px;font-weight:800;white-space:nowrap}
+.strike{position:absolute;left:-10px;top:52%;height:12px;background:#ef4444;border-radius:6px;width:0;box-shadow:0 0 24px rgba(239,68,68,.8)}
+#qbubble{position:absolute;width:130px;height:130px;border-radius:50%;background:#fff;color:#0A192F;font-size:96px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#qbubble:after{content:'';position:absolute;left:12px;bottom:4px;border:18px solid transparent;border-top-color:#fff;transform:rotate(35deg)}
+
+/* phone */
+#phone{position:absolute;left:340px;top:90px;width:440px;height:900px;border-radius:62px;background:linear-gradient(145deg,#2b3444,#0b1220);
+  box-shadow:0 40px 120px rgba(0,102,255,.35),0 0 0 3px #3b4558 inset;z-index:2}
+#screen{position:absolute;left:13px;top:13px;right:13px;bottom:13px;border-radius:50px;background:#fff;overflow:hidden}
+#notch{position:absolute;left:50%;top:14px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#0b1220}
+.sb{position:absolute;top:14px;font-size:17px;font-weight:600;color:#111827}
+#ptitle{position:absolute;top:96px;width:100%;text-align:center;color:#1E3A8A;font-weight:700;letter-spacing:4px;font-size:24px}
+#cam{position:absolute;left:57px;top:207px;width:300px;height:300px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#f1f5fb,#c9d6e8 70%,#9fb2cc)}
+#ticks{position:absolute;left:7px;top:157px;width:400px;height:400px}
+#scanline{position:absolute;left:0;width:100%;height:4px;background:#00D1FF;box-shadow:0 0 18px 6px rgba(0,209,255,.7)}
+#hint{position:absolute;top:598px;width:100%;text-align:center;font-weight:700;font-size:30px;color:#1E3A8A;padding:0 20px}
+#hintsub{position:absolute;top:644px;width:100%;text-align:center;font-weight:500;font-size:20px;color:#64748b}
+#cancel{position:absolute;bottom:56px;width:100%;text-align:center;font-weight:600;font-size:19px;color:#64748b;letter-spacing:2px}
+#rejbadge{position:absolute;left:50%;top:700px;transform:translateX(-50%);background:#ef4444;color:#fff;font-weight:800;font-size:24px;
+  padding:14px 26px;border-radius:40px;white-space:nowrap;box-shadow:0 12px 30px rgba(239,68,68,.45);letter-spacing:1px}
+#okbadge{position:absolute;left:50%;top:700px;transform:translateX(-50%);background:#22c55e;color:#fff;font-weight:800;font-size:24px;
+  padding:14px 26px;border-radius:40px;white-space:nowrap;box-shadow:0 12px 30px rgba(34,197,94,.45);letter-spacing:1px}
+.prop{position:absolute;left:50%;top:50%}
+#prop1{width:210px;height:250px;margin:-125px 0 0 -105px;background:#fff;padding:10px 10px 30px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#prop1 img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(.95)}
+#prop2{width:180px;height:330px;margin:-165px 0 0 -90px;background:#0b1220;border-radius:28px;padding:9px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#prop2 .in{width:100%;height:100%;border-radius:20px;overflow:hidden;position:relative;background:#dfe8f5}
+#prop2 img{position:absolute;width:150%;left:-25%;top:12%;filter:hue-rotate(10deg) saturate(1.2) brightness(1.08)}
+#prop2 .glare{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 42%,transparent 55%),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 4px)}
+#prop3{width:290px;height:200px;margin:-100px 0 0 -145px;background:#0b1220;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#prop3 .in{width:100%;height:100%;border-radius:8px;overflow:hidden;position:relative;background:#dfe8f5}
+#prop3 img{position:absolute;width:100%;top:-20%;left:0}
+#prop3 .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55)}
+#prop3 .play:after{content:'';position:absolute;left:25px;top:18px;border-left:24px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+#prop3 .rec{position:absolute;left:10px;top:8px;font-size:15px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}
+#prop3 .rec i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;margin-right:6px}
+#prop3 .prog{position:absolute;left:10px;right:10px;bottom:10px;height:5px;background:rgba(255,255,255,.4);border-radius:3px}
+#prop3 .prog b{display:block;height:100%;width:60%;background:#ef4444;border-radius:3px}
+
+/* right columns */
+.col{position:absolute;left:930px;top:150px;width:900px}
+.item{display:flex;align-items:center;gap:26px;margin-top:30px;padding:22px 30px;border-radius:24px;background:rgba(255,255,255,.06);
+  border:2px solid rgba(255,255,255,.08);width:820px}
+.ico{width:64px;height:64px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.ico svg{width:34px;height:34px}
+.it{font-size:36px;font-weight:700}
+.is{font-size:23px;color:#94a3b8;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:40px;background:rgba(34,197,94,.14);border:2px solid rgba(34,197,94,.5);
+  font-size:28px;font-weight:600;margin-right:14px;margin-top:16px;color:#dcfce7}
+.chip svg{width:28px;height:28px}
+
+/* S4 */
+#carousel{position:absolute;left:1110px;top:625px;width:0;height:0;perspective:2200px;transform-style:preserve-3d;z-index:1}
+#ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.card{position:absolute;left:-125px;top:-280px;width:250px;height:560px;border-radius:36px;background:#0b1220;padding:9px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);backface-visibility:hidden}
+.card img{width:100%;height:100%;border-radius:28px;display:block;object-fit:cover}
+.pill{position:absolute;left:110px;z-index:3;display:flex;align-items:center;gap:22px;padding:16px 30px 16px 16px;border-radius:60px;
+  background:rgba(10,25,47,.75);border:2px solid rgba(0,209,255,.35);backdrop-filter:blur(6px);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.pill img{width:76px;height:76px;border-radius:50%;background:#fff;padding:6px;object-fit:contain}
+.pill span{font-size:31px;font-weight:600;white-space:nowrap}
+
+/* S5 */
+#laptopWrap{position:absolute;left:340px;top:330px;width:1240px;perspective:1800px}
+#laptop{width:1240px;display:block;transform-origin:50% 100%;filter:drop-shadow(0 50px 80px rgba(0,102,255,.35))}
+.fcard{position:absolute;display:flex;align-items:center;gap:18px;padding:18px 28px 18px 18px;border-radius:26px;background:#fff;color:#0A192F;
+  box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.fcard img{width:84px;height:84px;object-fit:contain}
+.fcard b{display:block;font-size:30px;font-weight:700}
+.fcard small{display:block;font-size:21px;color:#64748b;font-weight:500}
+
+/* S6 */
+#logo6{position:absolute;left:600px;top:150px;width:330px;filter:drop-shadow(0 0 40px rgba(0,209,255,.55))}
+#word6{position:absolute;left:0;width:1530px;top:520px;text-align:center;font-size:150px;font-weight:800;letter-spacing:18px}
+#word6 span{display:inline-block}
+#tag6{position:absolute;left:0;width:1530px;top:705px;text-align:center;font-size:52px;font-weight:600}
+#cta6{position:absolute;left:765px;top:820px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:22px 44px;border-radius:60px;
+  background:linear-gradient(90deg,#0066FF,#00D1FF);font-size:34px;font-weight:700;white-space:nowrap;box-shadow:0 20px 50px rgba(0,102,255,.5)}
+#url6{position:absolute;left:0;width:1530px;top:948px;text-align:center;font-size:32px;font-weight:500;color:#94a3b8;letter-spacing:2px}
+#mesh{position:absolute;left:410px;top:310px;opacity:0;width:300px;height:300px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="g1" style="width:900px;height:900px;background:#0066FF"></div>
+  <div class="glow" id="g2" style="width:700px;height:700px;background:#00D1FF"></div>
+  <div class="glow" id="g3" style="width:600px;height:600px;background:#1E40AF"></div>
+  <div id="floor"></div>
+  <div id="pts"></div>
+
+  <!-- S1 hook -->
+  <div class="scene" id="s1">
+    <div class="kicker abs" id="s1k" style="left:155px;top:250px">Jam 08.00 di kantor…</div>
+    <div class="s1line" id="l1" style="top:320px">Titip absen?<div class="strike"></div></div>
+    <div class="s1line" id="l2" style="top:450px">Pakai foto teman?<div class="strike"></div></div>
+    <div class="s1line" id="l3" style="top:580px">Wajah dari layar HP?<div class="strike"></div></div>
+    <div class="abs h1" id="s1no" style="left:150px;top:430px;font-size:130px;white-space:nowrap">Tidak di <span class="cyan">VIDENTI.</span></div>
+  </div>
+
+  <!-- S2 + S3 share the phone -->
+  <div class="scene" id="s23">
+    <div id="phone">
+      <div id="screen">
+        <div id="notch"></div>
+        <div class="sb" style="left:40px">08.00</div>
+        <div class="sb" style="right:40px">5G ▮▮▮ 80%</div>
+        <div id="ptitle">VERIFIKASI WAJAH</div>
+        <div id="cam">
+          <div class="prop" id="prop1"><img class="snap"></div>
+          <div class="prop" id="prop2"><div class="in"><img class="snap"><div class="glare"></div></div></div>
+          <div class="prop" id="prop3"><div class="in"><img class="snap"><div class="play"></div><div class="rec"><i></i>REC 00:12</div><div class="prog"><b></b></div></div></div>
+          <div id="scanline"></div>
+        </div>
+        <svg id="ticks" viewBox="0 0 400 400"></svg>
+        <div id="hint">Posisikan wajah di tengah</div>
+        <div id="hintsub"></div>
+        <div id="rejbadge">✕&nbsp; ABSENSI DITOLAK</div>
+        <div id="okbadge">✓&nbsp; ABSENSI BERHASIL</div>
+        <div id="cancel">BATALKAN</div>
+      </div>
+    </div>
+
+    <div class="col" id="c2">
+      <div class="kicker" id="c2k">Face Anti-Spoofing</div>
+      <div class="h2" id="c2h" style="margin-top:18px">Mau coba menipu?<br><span class="red">Langsung ditolak.</span></div>
+      <div id="c2list"></div>
+    </div>
+    <div class="col" id="c3">
+      <div class="kicker" id="c3k">Liveness Detection</div>
+      <div class="h2" id="c3h" style="margin-top:18px">Wajah asli?<br><span class="cyan">Langsung lolos.</span></div>
+      <div class="body" id="c3p" style="margin-top:20px;width:800px">Instruksi gerak <b style="color:#fff">diacak</b> setiap kali absen — foto &amp; video tak bisa menirunya.</div>
+      <div id="c3steps" style="display:grid;grid-template-columns:400px 400px;gap:0 20px;margin-top:10px"></div>
+      <div id="c3chips" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <!-- S4 mobile app -->
+  <div class="scene" id="s4">
+    <div class="abs" style="left:110px;top:110px">
+      <div class="kicker" id="s4k">Aplikasi Mobile</div>
+      <div class="h2" id="s4h" style="margin-top:16px;font-size:72px">Satu aplikasi untuk<br><span class="orange">Bos &amp; Karyawan</span></div>
+    </div>
+    <div id="carousel"><div id="ring"></div></div>
+    <div class="pill" id="p1" style="top:420px"><img src="assets/face_recognition.png"><span>Absen Wajah + Anti-Spoofing</span></div>
+    <div class="pill" id="p2" style="top:540px"><img src="assets/real_time.png"><span>Geolokasi &amp; Real-time</span></div>
+    <div class="pill" id="p3" style="top:660px"><img src="assets/gaji.png"><span>Slip Gaji Otomatis</span></div>
+    <div class="pill" id="p4" style="top:780px"><img src="assets/chart.png"><span>Izin, Sanksi &amp; Bonus</span></div>
+  </div>
+
+  <!-- S5 dashboard -->
+  <div class="scene" id="s5">
+    <div class="abs" style="left:0;width:1920px;top:70px;text-align:center">
+      <div class="kicker" id="s5k">Admin Dashboard</div>
+      <div class="h2" id="s5h" style="margin-top:14px;font-size:76px">Dashboard Web <span class="orange">Tersentralisasi</span></div>
+      <div class="body" id="s5p" style="margin-top:10px">Absensi, payroll otomatis, sanksi &amp; bonus — semua real-time dalam satu platform.</div>
+    </div>
+    <div id="laptopWrap"><img id="laptop" src="assets/laptop.png"></div>
+    <div class="fcard" id="f1" style="left:90px;top:420px"><img src="assets/gaji.png"><div><b>Payroll Otomatis</b><small>Dihitung dari data absensi</small></div></div>
+    <div class="fcard" id="f2" style="left:1440px;top:390px"><img src="assets/chart.png"><div><b>Laporan &amp; Analitik</b><small>Export Excel sekali klik</small></div></div>
+    <div class="fcard" id="f3" style="left:130px;top:820px"><img src="assets/real_time.png"><div><b>Monitoring 24 Jam</b><small>Kehadiran real-time</small></div></div>
+    <div class="fcard" id="f4" style="left:1420px;top:800px"><img src="assets/dashboard_web.png"><div><b>Sanksi &amp; Bonus</b><small>Kelola dengan fleksibel</small></div></div>
+  </div>
+
+  <!-- S6 end card -->
+  <div class="scene" id="s6">
+    <img id="logo6" src="assets/logo_t.png">
+    <div id="word6"></div>
+    <div id="tag6">Wajah Asli. <span class="cyan">Absensi Pasti.</span></div>
+    <div id="cta6"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download Aplikasinya Sekarang</div>
+    <div id="url6">www.videnti.web.id</div>
+  </div>
+
+  <canvas id="three" width="1920" height="1080"></canvas>
+
+  <div id="over">
+    <div id="qbubble">?</div>
+    <svg id="mesh" viewBox="0 0 300 300"></svg>
+  </div>
+  <div id="wipe">
+    <div class="bar" id="b0" style="background:#1E40AF"></div>
+    <div class="bar" id="b1" style="background:#0066FF"></div>
+    <div class="bar" id="b2" style="background:#00D1FF"></div>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P = (t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function show(el,t,a,b,o={}){ // fade/slide in at a, out at b
+  const din=o.din??.5, dout=o.dout??.35, dy=o.dy??50, dx=o.dx??0, sc=o.sc??1;
+  const pi=(o.back?eBack:eOut)(P(t,a,a+din)), po=eIn(P(t,b-dout,b));
+  const vis=t>=a&&t<=b;
+  el.style.opacity=vis?clamp(Math.min(P(t,a,a+din*0.6),1)*(1-po)):0;
+  const s=lerp(sc,1,pi);
+  el.style.transform=`translate(${(1-pi)*dx}px,${(1-pi)*dy - po*30}px) scale(${s})${o.extra||''}`;
+  return pi*(1-po);
+}
+function kf(t,keys){ // keys [[time,val],...] piecewise eased
+  if(t<=keys[0][0])return keys[0][1];
+  for(let i=1;i<keys.length;i++){ if(t<=keys[i][0]){const [t0,v0]=keys[i-1],[t1,v1]=keys[i];return lerp(v0,v1,eIO(P(t,t0,t1)));}}
+  return keys[keys.length-1][1];
+}
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+/* ---------- timeline ---------- */
+const T1=0,T2=3.8,T3=10.2,T4=16.8,T5=22.6,T6=27.2,END=32.5;
+const ATT=[4.4,6.3,8.2];            // spoof attempts
+const STEP=[10.8,11.85,12.9,13.95]; // liveness steps
+const OK=15.0;
+window.TIMELINE={T2,T3,T4,T5,T6,END,ATT,STEP,OK};
+
+/* ---------- static DOM build ---------- */
+for(let i=0;i<46;i++){const d=document.createElement('div');d.className='pt';$('pts').appendChild(d)}
+const pts=[...document.querySelectorAll('.pt')];
+// ticks
+const NT=72, tickEls=[];
+for(let i=0;i<NT;i++){const a=i/NT*Math.PI*2-Math.PI/2;const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',200+Math.cos(a)*168);l.setAttribute('y1',200+Math.sin(a)*168);l.setAttribute('x2',200+Math.cos(a)*188);l.setAttribute('y2',200+Math.sin(a)*188);
+  l.setAttribute('stroke-width',6);l.setAttribute('stroke-linecap','round');$('ticks').appendChild(l);tickEls.push(l)}
+// face mesh overlay
+(function(){const n=[[150,70],[95,95],[205,95],[80,150],[220,150],[110,150],[190,150],[150,140],[150,185],[115,215],[185,215],[150,240],[100,190],[200,190]];
+  const e=[[0,1],[0,2],[1,3],[2,4],[1,5],[2,6],[5,7],[6,7],[7,8],[5,8],[6,8],[8,9],[8,10],[9,11],[10,11],[3,12],[4,13],[12,9],[13,10],[5,12],[6,13]];
+  let s='';e.forEach(([a,b])=>s+=`<line x1="${n[a][0]}" y1="${n[a][1]}" x2="${n[b][0]}" y2="${n[b][1]}" stroke="#00D1FF" stroke-width="1.6"/>`);
+  n.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#00D1FF" stroke-width="2"/>`);$('mesh').innerHTML=s})();
+const X_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const C_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+const FACE='<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>';
+[['Foto cetak','Tidak lolos deteksi wajah hidup'],['Wajah di layar HP','Gagal tantangan gerak acak'],['Video rekaman','Gerakan tidak sesuai instruksi']].forEach(([a,b],i)=>{
+  $('c2list').insertAdjacentHTML('beforeend',`<div class="item" id="c2i${i}"><div class="ico" style="background:#ef4444">${X_ICO}</div><div><div class="it">${a}</div><div class="is">${b}</div></div></div>`)});
+['Menoleh ke Kiri','Menoleh ke Kanan','Menghadap ke Atas','Hadap ke Depan'].forEach((a,i)=>{
+  $('c3steps').insertAdjacentHTML('beforeend',`<div class="item" id="c3i${i}" style="width:400px;padding:16px 22px;margin-top:18px;gap:18px"><div class="ico" style="width:50px;height:50px;background:rgba(255,255,255,.12)">${C_ICO}</div><div class="it" style="font-size:29px">${a}</div></div>`)});
+[[FACE,'Wajah terverifikasi'],[PIN,'Lokasi valid · 40 m'],[CLK,'Masuk 08:00']].forEach(([ic,a],i)=>{
+  $('c3chips').insertAdjacentHTML('beforeend',`<span class="chip" id="ch${i}">${ic}${a}</span>`)});
+const SHOTS=['videnti5','videnti6','videnti7','videnti9','videnti11','videnti12','videnti8','videnti13'];
+SHOTS.forEach((s,i)=>$('ring').insertAdjacentHTML('beforeend',`<div class="card" id="cd${i}"><img src="assets/${s}.jpeg"></div>`));
+'VIDENTI'.split('').forEach(c=>$('word6').insertAdjacentHTML('beforeend',`<span>${c}</span>`));
+const wordSpans=[...$('word6').children];
+
+/* ---------- 3D character ---------- */
+const renderer=new THREE.WebGLRenderer({canvas:$('three'),alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(1920,1080,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1920/1080,0.1,100);
+scene.add(new THREE.HemisphereLight(0xcfe8ff,0x0a192f,1.1));
+const key=new THREE.DirectionalLight(0xfff1e0,2.4);key.position.set(4,6,8);scene.add(key);
+const rim=new THREE.DirectionalLight(0x00d1ff,3.2);rim.position.set(-6,4,-5);scene.add(rim);
+const rim2=new THREE.DirectionalLight(0x3b82f6,2.0);rim2.position.set(6,2,-4);scene.add(rim2);
+const fill=new THREE.DirectionalLight(0x9cc4ff,0.6);fill.position.set(-5,0,6);scene.add(fill);
+
+const M=(c,r=.55,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const SKIN=M(0xd69e78,.6),HAIR=M(0x1b1d2a,.45),SUIT=M(0x1d3b8f,.62),SHIRT=M(0xf4f7fb,.7),DARK=M(0x0f172a,.3),WHITE=M(0xffffff,.3),
+      TIE=M(0xf97316,.5),LIP=M(0x8a3b35,.6),NOSE=M(0xc98d68,.6);
+const char=new THREE.Group();scene.add(char);
+const add=(parent,geo,mat,pos,scale,rot)=>{const m=new THREE.Mesh(geo,mat);if(pos)m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);parent.add(m);return m};
+const torso=add(char,new THREE.CapsuleGeometry(.9,2.2,16,40),SUIT,[0,-.6,0],[1.18,1,.78]);
+add(char,new THREE.SphereGeometry(.55,32,24),SHIRT,[0,1.05,.32],[.75,1,.75]);
+add(char,new THREE.ConeGeometry(.12,.75,16),TIE,[0,.55,.74],null,[Math.PI,0,0]);
+add(char,new THREE.SphereGeometry(.11,16,12),TIE,[0,.98,.72]);
+// lapels
+add(char,new THREE.BoxGeometry(.16,.9,.08),SUIT,[-.3,.9,.62],null,[0.15,0,-0.45]);
+add(char,new THREE.BoxGeometry(.16,.9,.08),SUIT,[.3,.9,.62],null,[0.15,0,0.45]);
+// ID badge
+(function(){const c=document.createElement('canvas');c.width=128;c.height=170;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,128,170);g.fillStyle='#0066FF';g.fillRect(0,0,128,40);g.fillStyle='#fff';g.font='bold 22px sans-serif';g.fillText('VIDENTI',18,28);
+  g.fillStyle='#cbd5e1';g.fillRect(34,52,60,60);g.fillStyle='#94a3b8';g.fillRect(20,124,88,10);g.fillRect(30,142,68,8);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+  add(char,new THREE.BoxGeometry(.34,.45,.03),[M(0xffffff),M(0xffffff),M(0xffffff),M(0xffffff),new THREE.MeshStandardMaterial({map:tex,roughness:.5}),M(0xffffff)],[.55,.05,.66],null,[0,.38,0]);
+})();
+add(char,new THREE.CylinderGeometry(.33,.37,.45,24),SKIN,[0,1.4,0]);
+const headPivot=new THREE.Group();headPivot.position.y=1.5;char.add(headPivot);
+add(headPivot,new THREE.SphereGeometry(1,48,36),SKIN,[0,1.05,0],[.93,1.02,.92]);
+const hair=add(headPivot,new THREE.SphereGeometry(1,48,36,0,Math.PI*2,0,Math.PI*.56),HAIR,[0,1.06,-.03],[.985,1.07,.985],[-.42,0,0]);
+add(headPivot,new THREE.SphereGeometry(1,40,24,0,Math.PI*2,0,Math.PI*.3),HAIR,[0,1.12,.06],[.97,1.06,.97],[.38,0,.12]);
+[-1,1].forEach(s=>add(headPivot,new THREE.SphereGeometry(.2,20,16),SKIN,[s*.88,1.0,0],[.55,1,.8]));
+const eyes=[];
+[-1,1].forEach(s=>{const g=new THREE.Group();g.position.set(s*.32,1.12,.76);headPivot.add(g);
+  add(g,new THREE.SphereGeometry(.16,24,18),WHITE,[0,0,0],[1,1,.6]);
+  add(g,new THREE.SphereGeometry(.095,20,16),DARK,[0,-.005,.07]);
+  add(g,new THREE.SphereGeometry(.032,10,8),new THREE.MeshBasicMaterial({color:0xffffff}),[.03,.04,.15]);
+  eyes.push(g);
+  add(headPivot,new THREE.TorusGeometry(.23,.035,12,40),DARK,[s*.32,1.12,.9]);
+  add(headPivot,new THREE.BoxGeometry(.3,.065,.07),HAIR,[s*.33,1.43,.84],null,[0,0,s*-.12]);
+});
+add(headPivot,new THREE.CylinderGeometry(.025,.025,.2,8),DARK,[0,1.15,.93],null,[0,0,Math.PI/2]);
+add(headPivot,new THREE.SphereGeometry(.11,20,16),NOSE,[0,.9,.92],[1,.95,.9]);
+const mouth=add(headPivot,new THREE.TorusGeometry(.2,.038,10,30,Math.PI),LIP,[0,.7,.85],null,[0,0,Math.PI]);
+// arms
+const arms=[];
+[-1,1].forEach(s=>{const p=new THREE.Group();p.position.set(s*1.0,.75,0);char.add(p);
+  add(p,new THREE.CapsuleGeometry(.27,1.15,10,24),SUIT,[0,-.85,0]);
+  add(p,new THREE.CylinderGeometry(.24,.24,.12,20),SHIRT,[0,-1.5,0]);
+  add(p,new THREE.SphereGeometry(.28,24,18),SKIN,[0,-1.72,0]);
+  arms.push(p)});
+// arms[0] = screen-left (char's right), arms[1] = screen-right
+
+function pose(o){
+  char.position.set(o.x||0,o.y||0,0);char.rotation.y=o.yaw||0;
+  headPivot.rotation.set(o.pitch||0,o.hyaw||0,o.roll||0);
+  arms[0].rotation.set(o.a0x||0,0,(o.a0||0)-.12);arms[1].rotation.set(o.a1x||0,0,(o.a1||0)+.12);
+  const b=o.blink||0;eyes.forEach(e=>e.scale.y=lerp(1,.1,b));
+  mouth.scale.set(1+(o.smile||0)*.2,1+(o.smile||0)*.35,1);
+  torso.scale.y=1+(o.breath||0);
+}
+function blinkAt(t){const ph=(t%2.7);return ph<.14?Math.sin(ph/.14*Math.PI):0}
+
+// snapshot for the spoof props (a "photo" of the same person)
+(function(){const r2=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r2.setSize(520,620,false);
+  r2.outputColorSpace=THREE.SRGBColorSpace;r2.toneMapping=THREE.ACESFilmicToneMapping;
+  const cam=new THREE.PerspectiveCamera(30,520/620,.1,100);cam.position.set(0,2.4,8.5);cam.lookAt(0,2.4,0);
+  pose({smile:.2});scene.background=new THREE.Color(0xdfe8f5);r2.render(scene,cam);scene.background=null;
+  const url=r2.domElement.toDataURL('image/png');document.querySelectorAll('.snap').forEach(i=>i.src=url);})();
+
+/* ---------- render ---------- */
+const CX=560,CY=460,CR=150;
+function setCamDefault(){camera.clearViewOffset();camera.fov=30;camera.position.set(0,1.6,13);camera.lookAt(0,1.6,0);camera.updateProjectionMatrix();}
+function setCamFace(){camera.fov=30;camera.position.set(0,2.5,21);camera.lookAt(0,2.5,0);camera.setViewOffset(1920,1080,960-CX,540-CY,1920,1080);camera.updateProjectionMatrix();}
+
+function wipe(t){
+  const Ts=[T2,T4,T5,T6];let best=null;
+  for(const T of Ts){if(t>T-.45&&t<T+.45)best=T}
+  ['b0','b1','b2'].forEach((id,i)=>{const el=$(id);
+    if(best===null){el.style.transform='translateX(-4000px)';return}
+    const p=clamp((t-(best-.45))/.9 - (2-i)*.05);
+    el.style.transform=`translateX(${lerp(-3000,2300,eIO(p))}px) skewX(-18deg)`;});
+}
+
+function bg(t){
+  $('g1').style.transform=`translate(${kf(t,[[0,-200],[T2,-150],[T3,100],[T4,900],[T5,500],[T6,350],[END,450]])}px,${kf(t,[[0,500],[T3,300],[T4,-200],[T5,450],[T6,100]])}px)`;
+  $('g1').style.opacity=kf(t,[[0,.35],[T2,.45],[T4,.4],[T6,.6]]);
+  $('g2').style.transform=`translate(${kf(t,[[0,1300],[T2,200],[T3,250],[T4,1300],[T5,1300],[T6,1250]])}px,${kf(t,[[0,100],[T2,200],[T4,350],[T5,600],[T6,300]])}px)`;
+  $('g2').style.opacity=kf(t,[[0,.18],[T2,.22],[T3,.2],[T6,.28]]);
+  $('g3').style.transform=`translate(${kf(t,[[0,800],[T4,100],[T6,800]])}px,${kf(t,[[0,-200],[T4,600],[T6,600]])}px)`;
+  $('g3').style.opacity=.35;
+  $('floor').style.backgroundPosition=`0 ${t*70}px`;
+  $('floor').style.opacity=kf(t,[[0,.55],[T2,.35],[T4,.5],[T5,.35],[T6,.6]]);
+  pts.forEach((d,i)=>{const x=rnd(i)*1920,sp=20+rnd(i+9)*50,y=((rnd(i+3)*1200-t*sp)%1200+1200)%1200-60;
+    d.style.transform=`translate(${x+Math.sin(t*.7+i)*20}px,${y}px) scale(${.6+rnd(i+5)*1.4})`;d.style.opacity=.25+rnd(i+7)*.5});
+}
+
+function scenes(t){
+  const vis=(id,a,b)=>{$(id).style.opacity=(t>=a&&t<b)?1:0};
+  vis('s1',T1,T2);vis('s23',T2,T4);vis('s4',T4,T5);vis('s5',T5,T6);vis('s6',T6,END+1);
+
+  /* S1 */
+  if(t<T2){
+    show($('s1k'),t,.2,2.95,{dy:20});
+    [['l1',.6],['l2',1.2],['l3',1.8]].forEach(([id,a],i)=>{
+      show($(id),t,a,2.95,{dx:-120,dy:0,back:true,din:.45});
+      $(id).querySelector('.strike').style.width=(eOut(P(t,2.35+i*.12,2.6+i*.12))*104)+'%';});
+    show($('s1no'),t,3.0,T2+.5,{dy:0,sc:1.25,din:.4,back:true});
+  }
+  /* S2/S3 phone */
+  if(t>=T2&&t<T4){
+    const pin=eBack(P(t,T2,T2+.6));
+    $('phone').style.opacity=clamp(P(t,T2,T2+.3));
+    let shake=0;
+    ATT.forEach(a=>{const r=a+1.1;if(t>r&&t<r+.7)shake+=16*Math.sin(55*(t-r))*Math.exp(-5*(t-r))});
+    $('phone').style.transform=`translate(${shake}px,${(1-pin)*500}px) rotate(${(1-pin)*-8}deg)`;
+    // props
+    let mode='idle',f=0,spin=-1,hint='Posisikan wajah di tengah',hcol='#1E3A8A',sub='',scanY=-20,meshO=0,rej=0;
+    ATT.forEach((a,i)=>{const el=$('prop'+(i+1));
+      const pi=eBack(P(t,a,a+.35)),po=eIn(P(t,a+1.6,a+1.9));
+      el.style.transform=`translateY(${(1-pi)*340 - po*360}px) rotate(${[-6,4,-3][i]+Math.sin(t*3+i)*1.5}deg)`;
+      el.style.opacity=(t>=a&&t<=a+1.9)?1:0;
+      if(t>=a+.35&&t<a+1.1){mode='scan';const s=(t-(a+.35))/.75;scanY=(s*2%1)*300;spin=s*NT*1.5;hint='Memindai wajah…';hcol='#2563EB';sub='Deteksi liveness aktif';meshO=.85}
+      if(t>=a+1.1&&t<a+1.9){mode='reject';rej=a+1.1;hint='Wajah palsu terdeteksi!';hcol='#ef4444';sub=['Foto cetak terdeteksi','Layar perangkat terdeteksi','Rekaman video terdeteksi'][i]}
+    });
+    // liveness
+    const steps=['Menoleh ke Kiri','Menoleh ke Kanan','Menghadap ke Atas','Hadap ke Depan'];
+    if(t>=T3){
+      mode='progress';hint='Posisikan wajah di tengah';hcol='#1E3A8A';sub='';
+      STEP.forEach((s,k)=>{if(t>=s){hint=steps[k];hcol='#2563EB';sub=`Instruksi ${k+1} dari 4`} if(t>=s+.75)f=(k+1)/4});
+      if(t>=STEP[0]&&t<OK)meshO=.55;
+      if(t>=OK){mode='success';hint='Memindai Wajah Berhasil!';hcol='#16a34a';sub='Lokasi valid · 40 m dari kantor'}
+    }
+    $('scanline').style.transform=`translateY(${scanY}px)`;$('scanline').style.opacity=mode==='scan'?1:0;
+    $('hint').textContent=hint;$('hint').style.color=hcol;$('hintsub').textContent=sub;
+    tickEls.forEach((l,i)=>{let c='#c7d7fb';
+      if(mode==='scan'){const d=((spin-i)%NT+NT)%NT;c=d<14?`rgba(0,170,255,${1-d/14})`:'#c7d7fb'}
+      if(mode==='reject')c='#ef4444';
+      if(mode==='progress'&&i<f*NT)c='#2563EB';
+      if(mode==='success')c='#22c55e';
+      l.setAttribute('stroke',c)});
+    const rb=$('rejbadge');const rp=mode==='reject'?eBack(P(t,rej,rej+.3)):0;rb.style.opacity=mode==='reject'?1:0;rb.style.transform=`translateX(-50%) scale(${rp})`;
+    const ob=$('okbadge');const op=eBack(P(t,OK,OK+.35));ob.style.opacity=t>=OK?1:0;ob.style.transform=`translateX(-50%) scale(${op})`;
+    $('mesh').style.opacity=meshO*(0.75+0.25*Math.sin(t*12));
+    $('mesh').style.transform=t>=T3?`translateY(-10px) scale(.78)`:'scale(1)';
+    // right columns
+    show($('c2'),t,T2+.3,T3,{dy:0,dx:80,din:.6});
+    show($('c2k'),t,T2+.3,T3,{dy:20});show($('c2h'),t,T2+.45,T3,{dy:40});
+    ATT.forEach((a,i)=>show($('c2i'+i),t,a+1.12,T3,{dy:0,dx:60,back:true,din:.4}));
+    show($('c3'),t,T3+.1,T4+1,{dy:0,dx:80,din:.6});
+    show($('c3k'),t,T3+.1,T4+1,{dy:20});show($('c3h'),t,T3+.25,T4+1,{dy:40});show($('c3p'),t,T3+.4,T4+1,{dy:30});
+    STEP.forEach((s,k)=>{const el=$('c3i'+k);show(el,t,T3+.5+k*.08,T4+1,{dy:30,din:.4});
+      const done=t>=s+.75,act=t>=s&&!done;
+      el.style.borderColor=done?'rgba(34,197,94,.7)':act?'#00D1FF':'rgba(255,255,255,.08)';
+      el.style.background=done?'rgba(34,197,94,.12)':act?'rgba(0,209,255,.12)':'rgba(255,255,255,.06)';
+      const ic=el.querySelector('.ico');ic.style.background=done?'#22c55e':'rgba(255,255,255,.12)';
+      ic.style.transform=`scale(${done?eBack(P(t,s+.75,s+1.0)):1})`});
+    [0,1,2].forEach(i=>show($('ch'+i),t,OK+.15+i*.18,T4+1,{dy:30,sc:.7,back:true,din:.4}));
+  }
+  if(t<T2||t>=T4)$('mesh').style.opacity=0;
+  /* S4 */
+  if(t>=T4&&t<T5){
+    show($('s4k'),t,T4+.2,T5+1,{dy:20});show($('s4h'),t,T4+.3,T5+1,{dy:40});
+    ['p1','p2','p3','p4'].forEach((id,i)=>show($(id),t,T4+.9+i*.45,T5+1,{dx:-80,dy:0,back:true,din:.45}));
+    const n=SHOTS.length,rot=kf(t,[[T4,40],[T5,-150]]);
+    const intro=eOut(P(t,T4+.1,T4+.9));
+    SHOTS.forEach((s,i)=>{const el=$('cd'+i);const ang=i*(360/n)+rot;const rad=ang*Math.PI/180;
+      const front=(Math.cos(rad)+1)/2;
+      el.style.transform=`rotateY(${ang}deg) translateZ(${lerp(200,470,intro)}px)`;
+      el.style.opacity=intro*(0.05+0.95*Math.pow(front,2.2));
+      el.style.filter=`brightness(${0.45+0.55*front})`;});
+    $('ring').style.transform=`rotateX(-6deg) translateY(${(1-intro)*200}px)`;
+  }
+  /* S5 */
+  if(t>=T5&&t<T6){
+    show($('s5k'),t,T5+.2,T6+1,{dy:20});show($('s5h'),t,T5+.3,T6+1,{dy:40});show($('s5p'),t,T5+.45,T6+1,{dy:30});
+    const lp=eOut(P(t,T5+.1,T5+1.3));
+    $('laptop').style.transform=`rotateX(${lerp(38,6,lp)-P(t,T5+1.3,T6)*4}deg) scale(${lerp(.82,1,lp)+P(t,T5+1.3,T6)*.04}) translateY(${(1-lp)*180}px)`;
+    $('laptop').style.opacity=clamp(P(t,T5+.1,T5+.5));
+    ['f1','f2','f3','f4'].forEach((id,i)=>show($(id),t,T5+1.1+i*.4,T6+1,{dy:0,sc:.4,back:true,din:.45,extra:` translateY(${Math.sin(t*2+i)*8}px)`}));
+  }
+  /* S6 */
+  if(t>=T6){
+    const lp=eBack(P(t,T6+.15,T6+.85));
+    $('logo6').style.opacity=clamp(P(t,T6+.15,T6+.4));
+    $('logo6').style.transform=`scale(${lerp(.2,1,lp)}) rotate(${(1-lp)*-120}deg)`;
+    wordSpans.forEach((s,i)=>{const p=eBack(P(t,T6+.7+i*.06,T6+1.15+i*.06));s.style.opacity=clamp(P(t,T6+.7+i*.06,T6+.9+i*.06));s.style.transform=`translateY(${(1-p)*80}px)`});
+    show($('tag6'),t,T6+1.4,END+5,{dy:30});
+    show($('cta6'),t,T6+2.0,END+5,{dy:0,sc:.6,back:true,extra:''});
+    $('cta6').style.transform+=' translateX(-50%)';
+    $('cta6').style.boxShadow=`0 20px 50px rgba(0,102,255,${.4+.25*Math.sin(t*6)})`;
+    show($('url6'),t,T6+2.4,END+5,{dy:20});
+  }
+  // fade to black at very end
+  $('stage').style.filter=`brightness(${1-P(t,END-.5,END)})`;
+}
+
+function character(t){
+  const cv=$('three');let on=false,o={breath:.008*Math.sin(t*2.2),blink:blinkAt(t)};
+  cv.style.clipPath='none';
+  if(t<T2){on=true;setCamDefault();
+    const rise=eOut(P(t,0,.9));
+    o.x=3.1;o.y=lerp(-6,0,rise);o.yaw=-.15;
+    o.roll=kf(t,[[.8,0],[1.2,.18],[2.6,.18],[2.85,0]]);o.hyaw=-.1;
+    if(t>2.9)o.hyaw=.38*Math.sin((t-2.9)*2*Math.PI*2.6)*Math.exp(-1.6*(t-2.9));
+    o.smile=t>2.9?.3:-.4;
+  } else if(t>=T3&&t<T4){on=true;setCamFace();
+    cv.style.clipPath=`circle(${CR}px at ${CX}px ${CY}px)`;
+    const rise=eOut(P(t,T3,T3+.5));o.y=lerp(-4,0,rise);
+    const poses=[[0,0],[.55,0],[-.55,0],[0,-.32],[0,0]];
+    let hy=0,pt=0;
+    STEP.forEach((s,k)=>{const e=eIO(P(t,s,s+.45));const a=poses[k],b=poses[k+1];if(t>=s){hy=lerp(a[0],b[0],e);pt=lerp(a[1],b[1],e)}});
+    o.hyaw=hy;o.pitch=pt;o.smile=t>=OK?lerp(0,1,eOut(P(t,OK,OK+.4))):0;
+    if(t>=OK)o.blink=0;
+  } else if(t>=T4&&t<T5){on=true;setCamDefault();
+    const rise=eOut(P(t,T4+.2,T4+1.0));
+    o.x=4.45;o.y=lerp(-6,-.3,rise);o.yaw=-.32;o.hyaw=kf(t,[[T4+1,0],[T4+2,-.2],[T5,-.05]]);
+    o.a0=kf(t,[[T4+.9,0],[T4+1.5,-2.15]])+Math.sin(t*3)*.05;o.a0x=-.3;o.smile=.6;
+  } else if(t>=T6){on=true;setCamDefault();
+    const rise=eOut(P(t,T6+.4,T6+1.2));
+    o.x=4.25;o.y=lerp(-6,-.2,rise);o.yaw=-.3;o.hyaw=-.12;o.roll=-.06;
+    const w=P(t,T6+1.1,T6+1.5);o.a1=lerp(0,2.55,eOut(w))+(w>=1?Math.sin((t-T6)*9)*.32:0);o.smile=1;
+  }
+  cv.style.opacity=on?1:0;
+  if(on){pose(o);renderer.render(scene,camera)}
+  // question bubble S1
+  const qb=$('qbubble');const q=eBack(P(t,1.0,1.35))*(1-eIn(P(t,2.6,2.85)));
+  qb.style.opacity=t<2.85&&t>1?1:0;qb.style.transform=`translate(1520px,${150+Math.sin(t*4)*8}px) scale(${q}) rotate(${Math.sin(t*3)*8}deg)`;
+}
+
+window.renderAt=function(t){bg(t);scenes(t);character(t);wipe(t);};
+window.ready=(async()=>{await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+  window.renderAt(0);return true})();
+// live preview when opened normally
+if(!navigator.webdriver){const t0=performance.now();const loop=()=>{window.renderAt(((performance.now()-t0)/1000)%END);requestAnimationFrame(loop)};window.ready.then(loop)}
+</script>
+</body>
+</html>
