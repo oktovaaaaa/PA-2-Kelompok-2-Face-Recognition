@@ -20,8 +20,8 @@ const MOBILE_ICON = '/images/landing/mobile.png'
 const PAYROLL_ICON = '/images/landing/gaji.png'
 const DASHBOARD_ICON = '/images/landing/dashboard_web.png'
 const RIBBON_PERSON_IMAGE = '/mockupvidenti1.png'
-const ABOUT_IMAGE_MAIN = '/vidientiprofile2.jpeg'
-const ABOUT_IMAGE_SUB = '/videntiprofile3.jpeg'
+const ABOUT_IMAGE_MAIN = '/videnti_admin_dashboard.jpg'
+const ABOUT_IMAGE_SUB = '/videnti_absensi_mobile.jpg'
 
 const LandingPage = () => {
   const router = useRouter()
