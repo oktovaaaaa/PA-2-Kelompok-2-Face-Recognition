@@ -23,6 +23,77 @@ const RIBBON_PERSON_IMAGE = '/mockupvidenti1.png'
 const ABOUT_IMAGE_MAIN = '/videnti_admin_dashboard.jpg'
 const ABOUT_IMAGE_SUB = '/videnti_absensi_mobile.jpg'
 
+// ---- Opsi Pembayaran (dibayar via WhatsApp) ----
+// Nomor WhatsApp admin: 0881080811110 (format internasional untuk wa.me: 62 + nomor tanpa 0 di depan)
+const PAYMENT_WHATSAPP_NUMBER = '62881080811110'
+const PAYMENT_WHATSAPP_DISPLAY = '0881080811110'
+
+type PricingPlan = {
+  id: string
+  duration: string
+  tag?: string
+  tagline: string
+  price: number
+  priceSuffix: string
+  strikePrice?: number
+  points: string[]
+  featured?: boolean
+}
+
+const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'bulan-1',
+    duration: '1 Bulan',
+    tag: 'Trial',
+    tagline: 'Coba dulu dengan harga spesial.',
+    price: 10000,
+    priceSuffix: 'bulan pertama',
+    points: ['Harga trial khusus bulan pertama', 'Bulan berikutnya Rp15.000 / bulan']
+  },
+  {
+    id: 'bulan-3',
+    duration: '3 Bulan',
+    tagline: 'Langganan 3 bulan dalam sekali bayar.',
+    price: 45000,
+    priceSuffix: '3 bulan',
+    points: ['Rp15.000 / bulan', 'Bayar sekali untuk 3 bulan']
+  },
+  {
+    id: 'tahun-1',
+    duration: '1 Tahun',
+    tag: 'Paling Hemat',
+    tagline: 'Pilihan terbaik untuk penggunaan jangka panjang.',
+    price: 150000,
+    priceSuffix: 'tahun',
+    strikePrice: 180000,
+    points: ['Setara Rp12.500 / bulan', 'Hemat Rp30.000 (gratis 2 bulan)'],
+    featured: true
+  }
+]
+
+const PRICING_INCLUDED = [
+  'Absensi Face Recognition',
+  'Geolokasi Presisi',
+  'Dashboard Web Admin',
+  'Auto Payroll',
+  'Aplikasi Mobile Android'
+]
+
+// Format angka ke gaya Indonesia (10000 -> "10.000"), deterministik di server & client
+const formatRupiah = (value: number) => `Rp${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`
+
+const buildPlanWhatsAppUrl = (plan: PricingPlan) => {
+  const message = `Halo Admin VIDENTI,
+Saya ingin berlangganan paket *${plan.duration}* (${formatRupiah(plan.price)}).
+Mohon informasi untuk proses pembayarannya. Terima kasih.`
+
+  return `https://wa.me/${PAYMENT_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+}
+
+const PAYMENT_HELP_URL = `https://wa.me/${PAYMENT_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  'Halo Admin VIDENTI, saya ingin bertanya mengenai paket pembayaran.'
+)}`
+
 const LandingPage = () => {
   const router = useRouter()
   const [activeFeatureIndex, setActiveFeatureIndex] = useState(5)
@@ -304,6 +375,7 @@ Saya ingin menghubungi Anda dengan detail berikut:
           <li><a href='#home'>Beranda</a></li>
           <li><a href='#features'>Fitur</a></li>
           <li><a href='#testimonials'>Testimoni</a></li>
+          <li><a href='#pembayaran'>Pembayaran</a></li>
           <li><a href='#about'>Tentang Kami</a></li>
           <li><a href='#contact'>Kontak</a></li>
         </ul>
@@ -340,6 +412,7 @@ Saya ingin menghubungi Anda dengan detail berikut:
           <ul className='sidebar-links'>
             <li><a href='#home' onClick={toggleMenu}>Beranda</a></li>
             <li><a href='#features' onClick={toggleMenu}>Fitur</a></li>
+            <li><a href='#pembayaran' onClick={toggleMenu}>Pembayaran</a></li>
             <li><a href='#about' onClick={toggleMenu}>Tentang Kami</a></li>
             <li><a href='#contact' onClick={toggleMenu}>Kontak</a></li>
           </ul>
@@ -785,7 +858,69 @@ return tripled.map((testi, idx) => {
         )}
       </section>
 
+      {/* Pembayaran Section - pembayaran dilakukan via WhatsApp */}
+      <section className='pricing-section' id='pembayaran'>
+        <div className='pricing-header reveal reveal-up'>
+          <h2>Opsi <span>Pembayaran</span></h2>
+          <p>
+            Pilih durasi langganan yang sesuai dengan kebutuhan perusahaan Anda.
+            Pembayaran dilakukan melalui WhatsApp, cukup klik tombol pada paket pilihan Anda.
+          </p>
+        </div>
 
+        <div className='pricing-grid'>
+          {PRICING_PLANS.map((plan, index) => (
+            <div key={plan.id} className={`pricing-card-wrap reveal reveal-up delay-${index + 1}`}>
+              <div className={`pricing-card ${plan.featured ? 'pricing-card--featured' : ''}`}>
+                {plan.tag && <span className='pricing-badge'>{plan.tag}</span>}
+
+                <h3 className='pricing-duration'>{plan.duration}</h3>
+                <p className='pricing-tagline'>{plan.tagline}</p>
+
+                <div className='pricing-price'>
+                  {plan.strikePrice && <span className='pricing-strike'>{formatRupiah(plan.strikePrice)}</span>}
+                  <div className='pricing-amount'>
+                    <span className='pricing-number'>{formatRupiah(plan.price)}</span>
+                    <span className='pricing-period'>/ {plan.priceSuffix}</span>
+                  </div>
+                </div>
+
+                <ul className='pricing-points'>
+                  {plan.points.map(point => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+
+                <a
+                  href={buildPlanWhatsAppUrl(plan)}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='pricing-cta'
+                >
+                  <svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+                    <path d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z' />
+                  </svg>
+                  Pesan via WhatsApp
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className='pricing-included reveal reveal-up'>
+          <p className='pricing-included-title'>Semua paket sudah termasuk</p>
+          <div className='pricing-included-list'>
+            {PRICING_INCLUDED.map(item => (
+              <span key={item} className='pricing-chip'>{item}</span>
+            ))}
+          </div>
+        </div>
+
+        <p className='pricing-help reveal reveal-up'>
+          Butuh bantuan memilih paket? Hubungi kami di WhatsApp{' '}
+          <a href={PAYMENT_HELP_URL} target='_blank' rel='noopener noreferrer'>{PAYMENT_WHATSAPP_DISPLAY}</a>
+        </p>
+      </section>
 
       {/* New Astra-Style Footer Section */}
       <section className='astra-footer' id='contact'>
