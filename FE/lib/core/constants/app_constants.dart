@@ -1,9 +1,9 @@
 class AppConstants {
-  // Public HTTPS URL Server Kampus (Cloudflare Tunnel - 100% Publik Tanpa Tailscale/Jaringan Kampus):
-  static const String baseUrl = 'https://calgary-smooth-boston-politics.trycloudflare.com';
+  // Public HTTPS URL Server Kampus (Tailscale Funnel - Permanen & 100% Publik Tanpa Aplikasi Tailscale):
+  static const String baseUrl = 'https://tati-glory.tail10defd.ts.net';
 
-  // Tailscale Funnel:
-  // static const String baseUrl = 'https://tati-glory.tail10defd.ts.net';
+  // Cloudflare Quick Tunnel (sementara / bisa expired & ganti domain):
+  // static const String baseUrl = 'https://calgary-smooth-boston-politics.trycloudflare.com';
 
   // Koneksi Lokal Kampus (WiFi yang sama):
   // static const String baseUrl = 'http://172.22.44.26:8080';
